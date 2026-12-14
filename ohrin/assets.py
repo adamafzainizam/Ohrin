@@ -1,6 +1,8 @@
 """Verified downloads of the model files Ohrin needs. Stdlib only, no network use except when a download is asked for."""
 import hashlib
 import os
+import ssl
+import sys
 import tempfile
 import threading
 import time
@@ -13,7 +15,8 @@ STALE_PART_AGE_S = 3600
 SIZE_SLACK = 1024 * 1024
 
 
-HEAD_URL = None  # set to the GitHub Release download URL once the owner publishes the trained head
+# The head is attached to the v0.1.0 release and later releases reuse it (a pinned tag, never "latest").
+HEAD_URL = "https://github.com/adamafzainizam/Ohrin/releases/download/v0.1.0/openmic-mlp.pt"
 
 ASSETS = [
     {
@@ -66,7 +69,35 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
-def verify_or_download(url, dest, sha256, opener=urllib.request.urlopen, force=False, progress=None, max_bytes=None, cancel=None):
+# A packaged build looks for certificates where the build machine kept them, which other systems lack.
+SYSTEM_CA_FILES = (
+    "/etc/ssl/certs/ca-certificates.crt",  # Debian, Ubuntu, Arch
+    "/etc/pki/tls/certs/ca-bundle.crt",  # Fedora, RHEL
+    "/etc/ssl/ca-bundle.pem",  # openSUSE
+    "/etc/ssl/cert.pem",  # macOS, BSD
+)
+
+
+def system_ca_file():
+    """The operating system's certificate bundle, or None. Windows uses its certificate store instead."""
+    if sys.platform == "win32":
+        return None
+    return next((path for path in SYSTEM_CA_FILES if os.path.isfile(path)), None)
+
+
+def tls_context():
+    context = ssl.create_default_context()
+    path = system_ca_file()
+    if path:
+        context.load_verify_locations(cafile=path)
+    return context
+
+
+def open_url(url, timeout):
+    return urllib.request.urlopen(url, timeout=timeout, context=tls_context())
+
+
+def verify_or_download(url, dest, sha256, opener=open_url, force=False, progress=None, max_bytes=None, cancel=None):
     """Return "cached" or "downloaded". Never leaves a wrong file at `dest`.
 
     Downloads go to a unique `<dest>.<random>.part` created exclusively beside `dest` and are renamed only after the checksum matches;

@@ -196,7 +196,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(400, {"error": "Consent is required to download."})
             return
         if not assets.downloadable(paths.user_data_dir()):
-            self._json(400, {"error": "The instrument model is not published yet."})
+            self._json(400, {"error": "A required model file has no download address."})
             return
         try:
             self.server.setup_job.start()

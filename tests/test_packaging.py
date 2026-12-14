@@ -48,16 +48,68 @@ class PackagingTests(unittest.TestCase):
             self.assertIn(upper, match[0])
             self.assertRegex(match[0], r">=\d")
 
-    def test_build_workflow_is_read_only_and_has_no_secrets(self):
-        text = (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
-        self.assertIn("contents: read", text)
+    def _workflow(self):
+        return (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
+
+    def _job(self, name):
+        jobs = self._workflow().split("\njobs:\n", 1)[1]
+        parts = re.split(r"(?m)^  ([A-Za-z][\w-]*):\s*$", jobs)
+        return dict(zip(parts[1::2], parts[2::2]))[name]
+
+    def test_workflow_default_permissions_are_read_only(self):
+        text = self._workflow()
+        self.assertRegex(text, r"(?m)^permissions:\n  contents: read\n\n")
+        self.assertNotIn("pull_request_target", text)
         self.assertNotIn("secrets.", text)
-        for creator in ("softprops/action-gh-release", "actions/create-release", "gh release"):
-            self.assertNotIn(creator, text)
+        for job in ("build", "release"):
+            block = self._job(job)
+            self.assertEqual(block.count("actions/checkout@"), 1, job)
+            self.assertIn("persist-credentials: false", block, job)
+
+    def test_only_release_job_can_write(self):
+        text = self._workflow()
+        self.assertEqual(len(re.findall(r":\s*write\b|write-all", text)), 1)
+        self.assertIn("contents: write", self._job("release"))
+        self.assertNotIn("permissions:", self._job("build"))
+
+    def test_release_job_runs_only_on_tag_push_after_all_builds(self):
+        release = self._job("release")
+        self.assertIn("needs: build", release)
+        self.assertIn("if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')\n", release)
+
+    def test_release_is_draft_and_never_published(self):
+        text, release = self._workflow(), self._job("release")
+        for needed in ("gh release create", "--draft", "--verify-tag", "--notes-file",
+                       "gh release upload", "--clobber", "already published"):
+            self.assertIn(needed, release)
+        self.assertIn('test "$count" -eq 3', release)
+        self.assertIn("select(.tag_name == env.GITHUB_REF_NAME)", release)
+        self.assertRegex(release, r"found=\$\(gh api .*\| \.draft\"\)")
+        self.assertRegex(release, r"(?m)^\s*false\) .*already published.*; exit 1 ;;$")
+        self.assertRegex(release, r"(?m)^\s*\*\) .*; exit 1 ;;$")
+        for banned in ("--draft=false", "gh release edit", "gh release delete",
+                       "softprops/action-gh-release", "actions/create-release"):
+            self.assertNotIn(banned, text)
         self.assertNotRegex(text, r"(?m)^\s*uses:\s*\S*release\S*")
-        self.assertRegex(text, r"(?m)^permissions:\s*\n\s+contents: read\s*$")
-        self.assertNotIn("contents: write", text)
-        self.assertIn("persist-credentials: false", text)
+
+    def test_release_asset_names_match_the_published_scheme(self):
+        release = self._job("release")
+        for os_arch, ext, final in (("ubuntu-24.04-x64", "tar.gz", "linux-x64.tar.gz"),
+                                    ("windows-latest-x64", "zip", "windows-x64.zip"),
+                                    ("macos-15-arm64", "zip", "macos-arm64.zip")):
+            self.assertIn(f'cp "artifacts/Ohrin-$SHA-{os_arch}/Ohrin-{os_arch}.{ext}" "out/Ohrin-$version-{final}"\n',
+                          release)
+
+    def test_tag_must_match_version(self):
+        text = self._workflow()
+        self.assertIn("startsWith(github.ref, 'refs/tags/')", self._job("build"))
+        for job in ("build", "release"):
+            self.assertIn('"$GITHUB_REF_NAME" = "v$version"', self._job(job))
+        self.assertNotIn("github.ref_name", text)
+        self.assertNotIn("${{ github.event.", text)
+
+    def test_upload_artifact_overwrites_on_rerun(self):
+        self.assertIn("overwrite: true", self._job("build"))
 
     def test_build_workflow_runs_self_test_on_every_os(self):
         text = (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
@@ -74,7 +126,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_build_workflow_artifact_name_has_no_slash(self):
         text = (ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
-        self.assertNotIn("ref_name", text)
+        self.assertNotIn("github.ref_name", text)
         self.assertIn("Ohrin-${{ github.sha }}-${{ matrix.os }}-${{ matrix.arch }}", text)
 
     def test_torch_pinned_to_patched_floor_in_workflows(self):

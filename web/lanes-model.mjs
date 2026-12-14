@@ -2,7 +2,7 @@
 import { instrumentTimeline } from './state.mjs';
 
 export const ENERGY_LABEL = 'Measured';
-export const MODEL_LABEL = 'Model output, uncertain';
+export const MODEL_LABEL = 'Experimental, often wrong';
 
 export function lanesFromAnalysis(analysis) {
   const windows = Array.isArray(analysis?.windows) ? analysis.windows : [];

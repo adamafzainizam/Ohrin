@@ -230,7 +230,7 @@ class SetupApiTests(SetupApiBase):
         self.serve()
         status, body = self.consent()
         self.assertEqual(status, 400)
-        self.assertEqual(body["error"], "The instrument model is not published yet.")
+        self.assertEqual(body["error"], "A required model file has no download address.")
         self.assertEqual(self.opener.calls, [])
         _, setup = self.req("GET", "/api/setup")
         self.assertFalse(setup["downloadable"])

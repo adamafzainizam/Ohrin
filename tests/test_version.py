@@ -28,6 +28,18 @@ class VersionTests(unittest.TestCase):
         notes = ROOT / "docs" / "releases" / f"v{ohrin.__version__}.md"
         self.assertTrue(notes.is_file(), notes)
 
+    def test_docs_match_the_published_head(self):
+        notes = f"docs/releases/v{ohrin.__version__}.md"
+        for name in ("README.md", "THIRD_PARTY_NOTICES.md", notes):
+            text = (ROOT / name).read_text(encoding="utf-8").lower()
+            self.assertNotRegex(text, r"no (trained )?(instrument )?(head|model) is published", name)
+            self.assertNotIn("no trained instrument head is published", text, name)
+            self.assertNotIn("no trained head is published", text, name)
+        for name in ("THIRD_PARTY_NOTICES.md", notes):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn("CC BY 4.0", text, name)
+            self.assertIn("Humphrey, Eric J., Durand, Simon, and McFee, Brian", text, name)
+
 
 if __name__ == "__main__":
     unittest.main()

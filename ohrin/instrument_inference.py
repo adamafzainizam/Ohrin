@@ -110,7 +110,7 @@ class InstrumentModel:
                         for c, v, t in zip(self.classes, overall, self.thresholds)],
             "segments": segments,
             "caveat": ("Model output from an OpenMIC-trained head on VGGish embeddings. Evaluated on OpenMIC clips only; "
-                       "not validated on full mixes. Presence is not a transcription or an isolated part."),
+                       "expect both missed instruments and false ones on full songs. Presence is not a transcription or an isolated part."),
         }
 
 

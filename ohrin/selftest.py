@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import __version__, ffmpeg, paths, server
+from . import __version__, assets, ffmpeg, paths, server
 
 EXPECTED_SETUP_KEYS = {"mode", "data_dir", "ffmpeg", "torch"}
 
@@ -101,6 +101,15 @@ def check_torch():
         return fail(f"{type(exc).__name__}: {exc}")
 
 
+def check_tls():
+    """Downloads need trusted certificates. Nothing is fetched; this only checks that some load."""
+    path = assets.system_ca_file()
+    if sys.platform != "win32" and path is None:
+        return fail("no system certificate bundle found")
+    count = assets.tls_context().cert_store_stats()["x509_ca"]
+    return ok(f"{count} certificates from {path or 'the Windows store'}") if count else fail("no certificates loaded")
+
+
 def probe_webview():
     present = importlib.util.find_spec("webview") is not None
     detail = {"pywebview": present}
@@ -147,7 +156,8 @@ def run(report_path=None):
             thread.join(5)
     checks["torch"] = guarded(check_torch)
     checks["webview"] = guarded(probe_webview)
-    gating = ("server", "files", "setup", "analysis", "torch")
+    checks["tls"] = guarded(check_tls)
+    gating = ("server", "files", "setup", "analysis", "torch") + (("tls",) if paths.is_frozen() else ())
     passed = all(checks[name]["status"] != "fail" for name in gating)
     if os.environ.get("OHRIN_SELFTEST_STRICT") == "1":
         if checks["analysis"]["status"] == "skipped":

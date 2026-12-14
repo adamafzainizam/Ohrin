@@ -134,7 +134,7 @@ test('stale findings have a separate banner without disabling note controls', ()
 test('the Instruments panel carries the model provenance label', () => {
   const panel = indexHtml.match(/<section id="panel-instruments"[\s\S]*?<\/section>/);
   assert.ok(panel, 'panel-instruments exists');
-  assert.match(panel[0], /<p class="provenance-label">Model output, uncertain<\/p>/);
+  assert.match(panel[0], /<p class="provenance-label">Experimental model output, often wrong<\/p>/);
 });
 
 test('the lane stack is a named group with its zoom shortcuts declared', () => {
