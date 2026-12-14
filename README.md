@@ -8,23 +8,23 @@ It is a local, open-source Python/ML tool with a browser UI for guitarists learn
 
 Status: local prototype. The workbench, signal analysis, note export (schema v3), a seven-band listening EQ, a four-class instrument model trained on OpenMIC, a per-block instrument timeline and an in-session listening review all work. The model has held-out results on OpenMIC clips only. Its behaviour on full commercial mixes has not been measured, so the app shows its scores as uncertain model output.
 
-Ohrin is meant to be installed and run on your own machine, not hosted. A packaged desktop app exists in draft: a Linux build has been made and checked locally on one machine (self-test only). A build workflow for Windows and macOS is written but has not been run, so those builds are untested. No releases have been published yet. See [Install the app](#install-the-app).
+Ohrin is meant to be installed and run on your own machine, not hosted. Version 0.1.0 is the first release. The desktop app is built for Linux, Windows and macOS by `.github/workflows/build.yml`, and each build passes a headless self-test in CI. Only the Linux app has been opened and used in a window, on one machine; the Windows and macOS windows have not been checked by hand. See [Install the app](#install-the-app) and the [changelog](CHANGELOG.md).
 
 ## Start here
 
-[docs/concept.md](docs/concept.md) holds the longer vision and the first-version baseline. [docs/model-card.md](docs/model-card.md) records the model, its evaluation and its limits.
+[docs/concept.md](docs/concept.md) holds the longer vision and the first-version baseline. [docs/model-card.md](docs/model-card.md) records the model, its evaluation and its limits. [CHANGELOG.md](CHANGELOG.md) lists what each release changed.
 
 ## Next steps
 
 - Check how the instrument heads transfer to full mixes, using audio you are allowed to label and share.
-- Run the build workflow, check the Windows and macOS builds and publish a first release.
+- Open and use the Windows and macOS builds by hand, since CI only runs their headless self-test.
 - Improve pulse and chord candidates, which are the weakest measured parts.
 
 ## Install the app
 
-Status: no release exists yet. The Linux build was made and self-tested locally. The Windows and macOS builds come from `.github/workflows/build.yml`, which has not been run, so their GUIs are unverified. The apps are unsigned and there is no update check: look at GitHub Releases for new versions.
+Download the archive for your system from [GitHub Releases](https://github.com/adamafzainizam/Ohrin/releases). The builds come from `.github/workflows/build.yml`, which builds each one and runs its headless self-test in CI. The Windows and macOS windows have not been checked by hand yet. The apps are unsigned and there is no update check: look at GitHub Releases for new versions. The app writes its version to its log and to the `--self-test` report.
 
-Get a build from the artifacts of a run of the "Build desktop app" workflow in the Actions tab or, once there is one, from Releases.
+Builds of changes that are not released yet are in the artifacts of a "Build desktop app" run in the Actions tab.
 
 Unsigned apps need a manual first open:
 
@@ -37,7 +37,7 @@ First run: no trained instrument head is published yet, so a fresh install downl
 
 Linux runtime requirements: the bundle uses the system WebKitGTK (`libwebkit2gtk-4.1-0` / `gir1.2-webkit2-4.1`); without it the app opens in your browser instead. It also needs a glibc at least as new as the build machine's (CI builds use Ubuntu 24.04, glibc 2.39).
 
-Verification status: the Linux frozen build was opened and used in a window on one Linux Mint 22.3 machine. The Windows and macOS GUIs are unverified, and the CI workflow has not run yet.
+Verification status: a locally built Linux app was opened and used in a window on one Linux Mint 22.3 machine. The Windows and macOS builds pass the CI self-test, but their windows are unverified.
 
 Data directories hold downloaded weights and settings: `~/.local/share/Ohrin` on Linux (or `$XDG_DATA_HOME/Ohrin`), `~/Library/Application Support/Ohrin` on macOS, `%LOCALAPPDATA%\Ohrin` on Windows. `OHRIN_DATA_DIR` overrides them.
 
