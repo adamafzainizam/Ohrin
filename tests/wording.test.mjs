@@ -13,6 +13,7 @@ test('voice is a weak hint and never shows a number', () => {
   }
   assert.equal(candidateDetail(voice), 'above · uncertain · weak hint on full songs');
   assert.equal(cellText('voice', 0.1, false), 'below · uncertain');
+  assert.equal(cellText('voice', null, false), 'not scored');
   assert.equal(cellFill('voice', 0.713, true), 1);
   assert.equal(cellFill('voice', 0.4, false), 0);
 });

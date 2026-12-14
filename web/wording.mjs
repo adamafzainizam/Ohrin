@@ -18,7 +18,7 @@ export function blockDetail(name, probability, threshold) {
 }
 
 export function cellText(name, probability, above) {
-  if (WEAK_HINT.has(name)) return `${side(above)} · uncertain`;
+  if (WEAK_HINT.has(name)) return known(probability) ? `${side(above)} · uncertain` : 'not scored';
   return `${known(probability) ? probability.toFixed(2) : 'n/a'} (${side(above)})`;
 }
 

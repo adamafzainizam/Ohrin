@@ -1,6 +1,6 @@
 # Ohrin instrument-presence model card
 
-Status: trained and evaluated on the official OpenMIC-2018 split on 2026-10-12. Since 2026-10-14 the app runs a local VGGish extractor and shows the heads' per-passage and per-block scores as uncertain model output, labelled as such. On full commercial mixes, voice is presented as a weak hint and accuracy for guitar, bass and drums is not established (see "What the UI shows").
+Status: trained and evaluated on the official OpenMIC-2018 split on 2026-10-12. Since 2026-10-14 the app runs a local VGGish extractor and shows the heads' per-passage and per-block output (scores, except for voice) as uncertain model output, labelled as such. On full commercial mixes, voice is presented as a weak hint and accuracy for guitar, bass and drums is not established (see "What the UI shows").
 
 ## Intended task
 
@@ -48,7 +48,7 @@ Measured on a CPU-only laptop (6 threads): about 0.35 s warm for a 10 s clip inc
 
 Since 0.1.1, voice is shown as above or below its threshold, without a score, and called a weak hint on full songs. Guitar, bass and drums keep their scores and are marked as not established on full songs. Exported notes keep the numbers.
 
-The workbench shows overall candidate scores for the passage and a per-block timeline of scores. Each block averages about 9.6 s (ten 0.96 s VGGish examples), so block edges are not entry or exit times, and a short tail may not be scored. Users can record their own listening marks (heard, not heard, unsure) per candidate and per block. Those marks live in the browser tab and in the exported note only; they are the user's judgement, are not ground truth, and are not evaluation or training data for this model.
+The workbench shows overall candidate output for the passage and a per-block timeline. Each block averages about 9.6 s (ten 0.96 s VGGish examples), so block edges are not entry or exit times, and a short tail may not be scored. Users can record their own listening marks (heard, not heard, unsure) per candidate and per block. Those marks live in the browser tab and in the exported note only; they are the user's judgement, are not ground truth, and are not evaluation or training data for this model.
 
 ## Published head (2026-12-14)
 
