@@ -13,7 +13,8 @@ STALE_PART_AGE_S = 3600
 SIZE_SLACK = 1024 * 1024
 
 
-HEAD_URL = None  # set to the GitHub Release download URL once the owner publishes the trained head
+# The head is attached to the v0.1.0 release and later releases reuse it (a pinned tag, never "latest").
+HEAD_URL = "https://github.com/adamafzainizam/Ohrin/releases/download/v0.1.0/openmic-mlp.pt"
 
 ASSETS = [
     {

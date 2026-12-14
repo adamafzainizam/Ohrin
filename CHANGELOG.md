@@ -4,6 +4,19 @@ All notable changes to Ohrin are listed here. The format follows [Keep a Changel
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
+### Changed
+
+- The first-run setup now downloads the trained instrument head (from the v0.1.0 release, SHA-256 checked) along with the VGGish files, so a fresh install can show instrument candidates after one consented download.
+- Tag builds attach the Linux, Windows and macOS archives to a draft GitHub release.
+
+### Known limits
+
+- The Windows and macOS builds pass the CI self-test, but their app windows have not been opened and checked by hand.
+- The apps are unsigned, have no update check and do not bundle FFmpeg.
+- The instrument model's behaviour on full commercial mixes has not been measured.
+
 ## [0.1.0] - 2026-12-14
 
 First tagged release. Ohrin is still a local prototype: pulse, chord and instrument results are candidates, not facts.
@@ -34,5 +47,6 @@ First tagged release. Ohrin is still a local prototype: pulse, chord and instrum
 - The apps are unsigned, have no update check and do not bundle FFmpeg.
 - The instrument model's behaviour on full commercial mixes has not been measured.
 
-[Unreleased]: https://github.com/adamafzainizam/Ohrin/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/adamafzainizam/Ohrin/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/adamafzainizam/Ohrin/releases/tag/v0.1.1
 [0.1.0]: https://github.com/adamafzainizam/Ohrin/releases/tag/v0.1.0

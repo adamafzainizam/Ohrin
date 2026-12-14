@@ -30,7 +30,7 @@ The official split has 14,915 training-side clips and 5,085 held-out test clips.
 
 At thresholds chosen on validation, held-out F1 is 0.956/0.660/0.936/0.934 for the linear model and 0.969/0.630/0.938/0.935 for the MLP (guitar/bass/drums/voice). Bass is the clearest weakness: the MLP's bass precision is 0.531 and recall 0.776. The MLP's Brier scores are 0.035/0.137/0.064/0.067; these describe observed-label error, not a guarantee that its scores are calibrated on user songs.
 
-On this CPU, training took about 0.65 s for the linear head and 0.99 s for the MLP, each reaching the configured 80-epoch cap. The measured inference was about 0.004 ms and 0.017 ms per precomputed 10-second embedding, respectively. These timings exclude audio decoding and VGGish feature extraction, so they are not end-to-end app latency. The MLP's macro AP advantage over linear is only 0.004; no deployment model is selected from that difference alone.
+On this CPU, training took about 0.65 s for the linear head and 0.99 s for the MLP, each reaching the configured 80-epoch cap. The measured inference was about 0.004 ms and 0.017 ms per precomputed 10-second embedding, respectively. These timings exclude audio decoding and VGGish feature extraction, so they are not end-to-end app latency. The MLP's macro AP advantage over linear is only 0.004; no deployment model is selected from that difference alone. The head the app downloads is described under "Published head".
 
 The saved error keys show concrete cases for review. Both models strongly score the observed bass-negative clip `086680_42240` as positive and the observed bass-positive clip `041769_80640` as negative. Guitar false-positive `047363_15360` and voice false-negative `152200_172800` also recur. These are label-versus-score disagreements; the clips have not been listened to, so their musical causes are unknown. Full per-class precision, recall, F1, Brier scores, thresholds, error keys, and checkpoints are in ignored `outputs/openmic-metrics.json` and `outputs/openmic-{linear,mlp}.pt`.
 
@@ -47,3 +47,7 @@ Measured on a CPU-only laptop (6 threads): about 0.35 s warm for a 10 s clip inc
 ## What the UI shows (2026-10-14)
 
 The workbench shows overall candidate scores for the passage and a per-block timeline of scores. Each block averages about 9.6 s (ten 0.96 s VGGish examples), so block edges are not entry or exit times, and a short tail may not be scored. Users can record their own listening marks (heard, not heard, unsure) per candidate and per block. Those marks live in the browser tab and in the exported note only; they are the user's judgement, are not ground truth, and are not evaluation or training data for this model.
+
+## Published head (2026-12-14)
+
+The app downloads the MLP checkpoint `openmic-mlp.pt` (SHA-256 `aa8dc0e5610067fd211393b126cb979ba895d7b61f417a7ddc858cfe2bd70d3d`) from the v0.1.0 release. The owner chose the MLP for release. Its 0.004 macro average precision lead over the linear head is not evidence that it is better.

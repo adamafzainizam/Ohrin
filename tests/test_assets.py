@@ -13,6 +13,7 @@ from scripts import fetch_vggish
 
 ROOT = Path(__file__).resolve().parent.parent
 HEAD_SHA = "aa8dc0e5610067fd211393b126cb979ba895d7b61f417a7ddc858cfe2bd70d3d"
+HEAD_URL = "https://github.com/adamafzainizam/Ohrin/releases/download/v0.1.0/openmic-mlp.pt"
 
 
 def sha(data):
@@ -141,8 +142,16 @@ class AssetsTests(unittest.TestCase):
         self.assertEqual(head["sha256"], HEAD_SHA)
         self.assertEqual(head["size"], 36805)
         self.assertEqual(head["subdir"], "models")
-        self.assertIsNone(head["url"])
-        self.assertIsNone(assets.HEAD_URL)
+        self.assertEqual(assets.HEAD_URL, HEAD_URL)
+        self.assertEqual(head["url"], assets.HEAD_URL)
+
+    def test_real_table_is_fully_downloadable(self):
+        for entry in assets.ASSETS:
+            self.assertTrue(entry["url"] and entry["url"].startswith("https://"), entry["name"])
+        self.assertTrue(assets.downloadable(self.dir))
+        head = next(e for e in assets.ASSETS if e["name"] == "openmic-mlp.pt")
+        self.assertTrue(head["url"].startswith("https://github.com/adamafzainizam/Ohrin/releases/download/v"))
+        self.assertNotIn("/latest/", head["url"])
 
     def test_status_missing_present_unverified_verified(self):
         table = [self.entry(name="m.bin"), self.entry(name="p.bin"), self.entry(name="v.bin")]

@@ -8,7 +8,7 @@ It is a local, open-source Python/ML tool with a browser UI for guitarists learn
 
 Status: local prototype. The workbench, signal analysis, note export (schema v3), a seven-band listening EQ, a four-class instrument model trained on OpenMIC, a per-block instrument timeline and an in-session listening review all work. The model has held-out results on OpenMIC clips only. Its behaviour on full commercial mixes has not been measured, so the app shows its scores as uncertain model output.
 
-Ohrin is meant to be installed and run on your own machine, not hosted. Version 0.1.0 is the first release. The desktop app is built for Linux, Windows and macOS by `.github/workflows/build.yml`, and each build passes a headless self-test in CI. Only the Linux app has been opened and used in a window, on one machine; the Windows and macOS windows have not been checked by hand. See [Install the app](#install-the-app) and the [changelog](CHANGELOG.md).
+Ohrin is meant to be installed and run on your own machine, not hosted. The current release is 0.1.1. The desktop app is built for Linux, Windows and macOS by `.github/workflows/build.yml`, and each build passes a headless self-test in CI. Only the Linux app has been opened and used in a window, on one machine; the Windows and macOS windows have not been checked by hand. See [Install the app](#install-the-app) and the [changelog](CHANGELOG.md).
 
 ## Start here
 
@@ -33,7 +33,7 @@ Unsigned apps need a manual first open:
 
 FFmpeg is required for analysis and is not bundled. Install it yourself: `sudo apt install ffmpeg` on Debian or Ubuntu, `brew install ffmpeg` on macOS, or `winget install Gyan.FFmpeg` on Windows (the in-app "Check again" button finds it without a restart; if you edit PATH by hand instead, restart the app). Without it the app opens but analysis stays disabled.
 
-First run: no trained instrument head is published yet, so a fresh install downloads nothing and shows instrument candidates as unavailable. Once a head is published, the app will ask before downloading the VGGish weights (about 289 MB, from a GitHub release), the AudioSet PCA parameters (about 73 KB, from storage.googleapis.com) and the head, with progress and a cancel button. It will download nothing without your consent.
+First run: the app asks before downloading the VGGish weights (about 289 MB, from a GitHub release), the AudioSet PCA parameters (about 73 KB, from storage.googleapis.com) and the trained instrument head (about 37 KB, from Ohrin's v0.1.0 GitHub release), with progress and a cancel button. Each file is checked against a recorded SHA-256. It downloads nothing without your consent, and everything except instrument candidates works without these files.
 
 Linux runtime requirements: the bundle uses the system WebKitGTK (`libwebkit2gtk-4.1-0` / `gir1.2-webkit2-4.1`); without it the app opens in your browser instead. It also needs a glibc at least as new as the build machine's (CI builds use Ubuntu 24.04, glibc 2.39).
 
