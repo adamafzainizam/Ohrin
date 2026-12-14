@@ -109,8 +109,9 @@ class InstrumentModel:
                          "above_threshold": bool(v >= t)}
                         for c, v, t in zip(self.classes, overall, self.thresholds)],
             "segments": segments,
-            "caveat": ("Model output from an OpenMIC-trained head on VGGish embeddings. Evaluated on OpenMIC clips only; "
-                       "expect both missed instruments and false ones on full songs. Presence is not a transcription or an isolated part."),
+            "caveat": ("Model output from a small OpenMIC-trained head on VGGish embeddings. On full songs, treat voice as a "
+                       "weak hint; accuracy for guitar, bass and drums is not established. Expect missed instruments and "
+                       "false ones. Presence is not a transcription or an isolated part."),
         }
 
 

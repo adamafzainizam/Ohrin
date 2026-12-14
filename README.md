@@ -6,7 +6,7 @@ Ohrin takes its name from the German "Ohren", meaning "ears".
 
 It is a local, open-source Python/ML tool with a browser UI for guitarists learning by ear and producers studying how a track is arranged. You pick a passage, loop and slow it, see what changes in level and texture, and get cautious candidates for pulse, chords and instruments that you can correct and export as a private note.
 
-Status: local prototype. The workbench, signal analysis, note export (schema v3), a seven-band listening EQ, a four-class instrument model trained on OpenMIC, a per-block instrument timeline and an in-session listening review all work. The model has held-out results on OpenMIC clips only. Its behaviour on full commercial mixes has not been measured, so the app shows its scores as uncertain model output.
+Status: local prototype. The workbench, signal analysis, note export (schema v3), a seven-band listening EQ, a four-class instrument model trained on OpenMIC, a per-block instrument timeline and an in-session listening review all work. The model has held-out results on OpenMIC clips only. On full songs, the app presents voice as a weak hint and says accuracy for guitar, bass and drums is not established.
 
 Ohrin is meant to be installed and run on your own machine, not hosted. This is version 0.1.1. The desktop app is built for Linux, Windows and macOS by `.github/workflows/build.yml`, and each build passes a headless self-test in CI. Only the Linux app has been opened and used in a window, on one machine; the Windows and macOS windows have not been checked by hand. See [Install the app](#install-the-app) and the [changelog](CHANGELOG.md).
 

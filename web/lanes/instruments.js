@@ -1,6 +1,7 @@
 import { timeToX, fit, pan } from '../timeline.mjs';
 import { lanesFromAnalysis, notAnalysed } from '../lanes-model.mjs';
 import { instrumentTimeline, segmentTarget, formatTime, uncoveredCaption } from '../state.mjs';
+import { laneLabel, cellText, cellFill } from '../wording.mjs';
 
 const GLYPHS = { heard: '✓', not_heard: '✕', unsure: '?' };
 const MARKS = { heard: 'I hear it', not_heard: "I don't hear it", unsure: 'Unsure' };
@@ -68,7 +69,7 @@ export function createInstrumentsLane() {
     for (const lane of lanes) {
       const row = document.createElement('div'); row.className = 'lane-row';
       const label = document.createElement('div'); label.className = 'lane-label';
-      label.textContent = `${lane.className}${lane.threshold === undefined ? '' : ` · threshold ${Number(lane.threshold).toFixed(2)}`}`;
+      label.textContent = laneLabel(lane.className, lane.threshold);
       const track = document.createElement('div'); track.className = `instrument-track lane-plot${state.analysing ? ' lane-skeleton' : ''}`;
       track.setAttribute('aria-hidden', 'true'); row.append(label, track); rows.append(row);
       if (state.analysing) continue;
@@ -78,8 +79,8 @@ export function createInstrumentsLane() {
       lane.items.forEach((item, index) => {
         const cell = span(track, item.start_s, item.end_s, `tl-cell${item.short ? ' short' : ''}${item.above ? ' above' : ' below'}`);
         cell.dataset.index = index; cell.dataset.class = lane.className;
-        cell.dataset.description = `${lane.className} ${formatTime(item.start_s)} to ${formatTime(item.end_s)} · score ${item.probability === null ? 'n/a' : item.probability.toFixed(2)} · ${item.above ? 'above' : 'below'} threshold ${lane.threshold} · model output, uncertain`;
-        const fill = document.createElement('div'); fill.className = 'tl-fill'; fill.style.height = `${Math.max(0, Math.min(1, item.probability || 0)) * 100}%`;
+        cell.dataset.description = `${lane.className} ${formatTime(item.start_s)} to ${formatTime(item.end_s)} · ${cellText(lane.className, item.probability, item.above)} · model output`;
+        const fill = document.createElement('div'); fill.className = 'tl-fill'; fill.style.height = `${cellFill(lane.className, item.probability, item.above) * 100}%`;
         const glyph = document.createElement('span'); glyph.className = 'tl-glyph'; cell.append(fill, glyph);
         cell.addEventListener('click', () => actions.selectBlock(index));
       });
@@ -116,9 +117,9 @@ export function createInstrumentsLane() {
       for (const text of ['Time', ...tl.rows.map(row => row.name)]) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = text; head.append(th); }
       cells.forEach((cell, index) => {
         const tr = table.tBodies[0].insertRow(); tr.insertCell().textContent = `${formatTime(cell.start_s)} to ${formatTime(cell.end_s)}`;
-        for (const row of tl.rows) { const c = row.cells[index]; tr.insertCell().textContent = `${c.probability === null ? 'n/a' : c.probability.toFixed(2)} (${c.above ? 'above' : 'below'})`; }
+        for (const row of tl.rows) { const c = row.cells[index]; tr.insertCell().textContent = cellText(row.name, c.probability, c.above); }
       });
-      const parts = [`Each block averages about ${tl.resolution_s} s of audio (ten 0.96 s VGGish frames), so changes inside a block are invisible and block edges are not entry or exit times. Scores come from an OpenMIC-trained head evaluated on 10 s clips, not on full mixes.`];
+      const parts = [`Each block averages about ${tl.resolution_s} s of audio (ten 0.96 s VGGish frames), so changes inside a block are invisible and block edges are not entry or exit times. Scores come from a small OpenMIC-trained head. On full songs, treat voice as a weak hint; accuracy for the other instruments is not established.`];
       if (tl.shortCount) parts.push(`${tl.shortCount} short block${tl.shortCount === 1 ? ' is' : 's are'} outside the training condition.`);
       const gaps = uncoveredCaption(tl.uncovered); if (gaps) parts.push(gaps);
       if (cells.length === 1) parts.push('Only one block: no change over time can be shown.');

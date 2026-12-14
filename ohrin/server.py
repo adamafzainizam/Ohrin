@@ -20,7 +20,7 @@ from .setup_job import Busy, Closed, SetupJob
 
 WEB = paths.resource_root() / "web"
 MAX_UPLOAD = 50 * 1024 * 1024
-FILES = {"/": "index.html", "/style.css": "style.css", "/app.js": "app.js", "/state.mjs": "state.mjs", "/eq.mjs": "eq.mjs", "/eq-ui.js": "eq-ui.js", "/timeline.mjs": "timeline.mjs", "/lanes-model.mjs": "lanes-model.mjs", "/peaks.mjs": "peaks.mjs", "/input-rules.mjs": "input-rules.mjs", "/store.mjs": "store.mjs", "/transport.js": "transport.js", "/inspector.js": "inspector.js",
+FILES = {"/": "index.html", "/style.css": "style.css", "/app.js": "app.js", "/state.mjs": "state.mjs", "/wording.mjs": "wording.mjs", "/eq.mjs": "eq.mjs", "/eq-ui.js": "eq-ui.js", "/timeline.mjs": "timeline.mjs", "/lanes-model.mjs": "lanes-model.mjs", "/peaks.mjs": "peaks.mjs", "/input-rules.mjs": "input-rules.mjs", "/store.mjs": "store.mjs", "/transport.js": "transport.js", "/inspector.js": "inspector.js",
          "/lanes/overview.js": "lanes/overview.js",
          "/lanes/ruler.js": "lanes/ruler.js",
          "/lanes/waveform.js": "lanes/waveform.js",
