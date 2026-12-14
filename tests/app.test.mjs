@@ -1,4 +1,5 @@
 import './contracts.test.mjs';
+import './wording.test.mjs';
 import './eq.test.mjs';
 import './fixture.test.mjs';
 import './peaks.test.mjs';

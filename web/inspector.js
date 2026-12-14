@@ -1,4 +1,5 @@
 import { measuredObservations, candidateTarget, segmentTarget, setLabel, reviewTallyText, formatTime } from './state.mjs';
+import { candidateDetail, blockDetail } from './wording.mjs';
 
 const $ = id => document.getElementById(id);
 function setText(id, value) { $(id).textContent = value; }
@@ -72,7 +73,7 @@ export function createInspector({ store, announce, transport }) {
     if (available) {
       inst.replaceChildren();
       for (const c of info.classes) {
-        addCandidate(inst, c.name, `score ${c.probability} · ${c.above_threshold ? 'above' : 'below'} tuned threshold ${c.threshold} · uncertain`);
+        addCandidate(inst, c.name, candidateDetail(c));
         inst.lastElementChild.append(reviewFieldset(candidateTarget(c.name), `review-class-${c.name}`, `Do you hear ${c.name} in this passage?`));
       }
       setTextIfChanged('reviewTally', reviewTallyText(info.classes, review));
@@ -94,7 +95,7 @@ export function createInspector({ store, announce, transport }) {
         for (const c of info.classes) {
           const wrap = document.createElement('div'); wrap.className = 'segment-class';
           const p = seg.probabilities?.[c.name];
-          const strong = document.createElement('strong'); strong.textContent = `${c.name} · model score ${typeof p === 'number' ? p.toFixed(2) : 'n/a'}`;
+          const strong = document.createElement('strong'); strong.textContent = blockDetail(c.name, p, c.threshold);
           wrap.append(strong, reviewFieldset(segmentTarget(selectedSegment, c.name), `review-seg-${selectedSegment}-${c.name}`, `Do you hear ${c.name} in this block?`));
           box.append(wrap);
         }

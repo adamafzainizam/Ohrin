@@ -19,7 +19,7 @@ All notable changes to Ohrin are listed here. The format follows [Keep a Changel
 
 - The Windows and macOS builds pass the CI self-test, but their app windows have not been opened and checked by hand.
 - The apps are unsigned, have no update check and do not bundle FFmpeg.
-- Instrument candidates are experimental: expect missed instruments and false ones on full songs, and a voice can be reported on silence. The app now says so. Behaviour on full commercial mixes has not been measured.
+- Instrument candidates are experimental: expect missed instruments and false ones on full songs, and a voice can be reported on silence. The app now says so: on full songs, voice is shown as a weak hint without a score, and accuracy for guitar, bass and drums is marked as not established.
 
 ## [0.1.0] - 2026-12-14
 
