@@ -79,7 +79,7 @@
           <div class="lane-row"><div class="lane-label">Waveform</div><canvas id="waveform" class="lane-plot" height="120" aria-label="Audio waveform. Drag to select a passage."></canvas></div>
           <div class="lane-row"><div class="lane-label">Measured</div><canvas id="energyChart" class="lane-plot" height="64" aria-label="Measured RMS audio level on the track time axis"></canvas></div>
           <div id="instrumentTimeline" class="instrument-lanes" hidden>
-            <p class="lane-provenance">Model output, uncertain</p><div id="timelineRows"></div>
+            <p class="lane-provenance">Experimental, often wrong</p><div id="timelineRows"></div>
           </div>
           <div class="playhead-axis"><div id="playhead" class="playhead" aria-hidden="true" hidden></div></div>
         </div>
@@ -114,7 +114,7 @@
         </section>
         <section id="panel-instruments" class="inspector-panel" role="tabpanel" aria-labelledby="tab-instruments" tabindex="0" hidden>
           <p class="inspector-empty">Uncertain instrument candidates and block marking controls will appear after analysis.</p>
-          <div class="inspector-content" hidden><h3>Instrument candidates</h3><p class="provenance-label">Model output, uncertain</p><div id="segmentReview" class="segment-review" role="region" aria-label="Block review" hidden></div><div id="instrumentCandidates" class="candidate-list"></div><p id="instrumentCaveat" class="subtle"></p></div>
+          <div class="inspector-content" hidden><h3>Instrument candidates</h3><p class="provenance-label">Experimental model output, often wrong</p><div id="segmentReview" class="segment-review" role="region" aria-label="Block review" hidden></div><div id="instrumentCandidates" class="candidate-list"></div><p id="instrumentCaveat" class="subtle"></p></div>
         </section>
         <section id="panel-guitar" class="inspector-panel" role="tabpanel" aria-labelledby="tab-guitar" tabindex="0" hidden>
           <p class="passage-scope">For the whole passage</p>

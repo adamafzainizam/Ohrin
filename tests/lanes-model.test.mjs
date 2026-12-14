@@ -16,7 +16,7 @@ test('provenance and labels distinguish measured from model output', () => {
   assert.equal(lanes[0].label, 'Measured');
   for (const lane of lanes.slice(1)) {
     assert.equal(lane.provenance, 'model');
-    assert.equal(lane.label, 'Model output, uncertain');
+    assert.equal(lane.label, 'Experimental, often wrong');
   }
 });
 
