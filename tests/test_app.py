@@ -12,6 +12,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
+import ohrin
 from ohrin import app
 
 
@@ -436,6 +437,7 @@ class ArgsAndLoggingTests(AppCase):
         log = self.tmp / "logs" / "ohrin.log"
         self.assertTrue(log.exists())
         self.assertIn("http://127.0.0.1:", log.read_text(encoding="utf-8"))
+        self.assertIn(f"version {ohrin.__version__}", log.read_text(encoding="utf-8"))
 
     def test_log_truncated_when_over_1mb(self):
         log = self.tmp / "logs" / "ohrin.log"

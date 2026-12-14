@@ -10,7 +10,7 @@ import threading
 import webbrowser
 from pathlib import Path
 
-from . import paths
+from . import __version__, paths
 from .server import bind_preferred
 
 DESKTOP_PORT = 38765
@@ -213,6 +213,7 @@ def main(argv=None, *, load_webview=_import_webview, open_browser=webbrowser.ope
     thread.start()
     try:
         url = f"http://127.0.0.1:{server.server_address[1]}/"
+        log(f"version {__version__}")
         log(url)
         if fell_back:
             log(f"port {args.port} is busy; using another port, so the saved theme will not carry over")
