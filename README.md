@@ -8,7 +8,7 @@ It is a local, open-source Python/ML tool with a browser UI for guitarists learn
 
 Status: local prototype. The workbench, signal analysis, note export (schema v3), a seven-band listening EQ, a four-class instrument model trained on OpenMIC, a per-block instrument timeline and an in-session listening review all work. The model has held-out results on OpenMIC clips only. Its behaviour on full commercial mixes has not been measured, so the app shows its scores as uncertain model output.
 
-Ohrin is meant to be installed and run on your own machine, not hosted. The current release is 0.1.1. The desktop app is built for Linux, Windows and macOS by `.github/workflows/build.yml`, and each build passes a headless self-test in CI. Only the Linux app has been opened and used in a window, on one machine; the Windows and macOS windows have not been checked by hand. See [Install the app](#install-the-app) and the [changelog](CHANGELOG.md).
+Ohrin is meant to be installed and run on your own machine, not hosted. This is version 0.1.1. The desktop app is built for Linux, Windows and macOS by `.github/workflows/build.yml`, and each build passes a headless self-test in CI. Only the Linux app has been opened and used in a window, on one machine; the Windows and macOS windows have not been checked by hand. See [Install the app](#install-the-app) and the [changelog](CHANGELOG.md).
 
 ## Start here
 
@@ -80,7 +80,7 @@ Audio and generated outputs stay out of Git by default. A recording you analyse 
 ## Requirements
 
 - Core workbench: Python 3.12, FFmpeg and NumPy (`requirements.txt`), plus a modern browser.
-- Instrument candidates also need PyTorch (`requirements-ml.txt`), the fetched VGGish weights and a trained head in `outputs/`. Without any of these the app still runs and shows an "instrument model unavailable" state with the reason.
+- Instrument candidates also need PyTorch (`requirements-ml.txt`), the fetched VGGish weights and a trained head (the first-run setup downloads all three; a source checkout can also use one you trained in `outputs/`). Without any of these the app still runs and shows an "instrument model unavailable" state with the reason.
 
 ## Run locally
 

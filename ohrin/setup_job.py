@@ -1,6 +1,5 @@
 """Background download of the missing model files, with progress, cancel and a single run at a time."""
 import threading
-import urllib.request
 from pathlib import Path
 
 from . import assets
@@ -15,7 +14,7 @@ class Closed(RuntimeError):
 
 
 class SetupJob:
-    def __init__(self, data_dir_fn, opener=urllib.request.urlopen):
+    def __init__(self, data_dir_fn, opener=assets.open_url):
         self._data_dir_fn = data_dir_fn
         self._opener = opener
         self._lock = threading.Lock()

@@ -61,7 +61,10 @@ class PackagingTests(unittest.TestCase):
         self.assertRegex(text, r"(?m)^permissions:\n  contents: read\n\n")
         self.assertNotIn("pull_request_target", text)
         self.assertNotIn("secrets.", text)
-        self.assertEqual(text.count("actions/checkout@"), text.count("persist-credentials: false"))
+        for job in ("build", "release"):
+            block = self._job(job)
+            self.assertEqual(block.count("actions/checkout@"), 1, job)
+            self.assertIn("persist-credentials: false", block, job)
 
     def test_only_release_job_can_write(self):
         text = self._workflow()
@@ -79,6 +82,11 @@ class PackagingTests(unittest.TestCase):
         for needed in ("gh release create", "--draft", "--verify-tag", "--notes-file",
                        "gh release upload", "--clobber", "already published"):
             self.assertIn(needed, release)
+        self.assertIn('test "$count" -eq 3', release)
+        self.assertIn("select(.tag_name == env.GITHUB_REF_NAME)", release)
+        self.assertRegex(release, r"found=\$\(gh api .*\| \.draft\"\)")
+        self.assertRegex(release, r"(?m)^\s*false\) .*already published.*; exit 1 ;;$")
+        self.assertRegex(release, r"(?m)^\s*\*\) .*; exit 1 ;;$")
         for banned in ("--draft=false", "gh release edit", "gh release delete",
                        "softprops/action-gh-release", "actions/create-release"):
             self.assertNotIn(banned, text)
@@ -86,10 +94,11 @@ class PackagingTests(unittest.TestCase):
 
     def test_release_asset_names_match_the_published_scheme(self):
         release = self._job("release")
-        for name in ("Ohrin-$version-linux-x64.tar.gz", "Ohrin-$version-windows-x64.zip",
-                     "Ohrin-$version-macos-arm64.zip", "Ohrin-ubuntu-24.04-x64.tar.gz",
-                     "Ohrin-windows-latest-x64.zip", "Ohrin-macos-15-arm64.zip"):
-            self.assertIn(name, release)
+        for os_arch, ext, final in (("ubuntu-24.04-x64", "tar.gz", "linux-x64.tar.gz"),
+                                    ("windows-latest-x64", "zip", "windows-x64.zip"),
+                                    ("macos-15-arm64", "zip", "macos-arm64.zip")):
+            self.assertIn(f'cp "artifacts/Ohrin-$SHA-{os_arch}/Ohrin-{os_arch}.{ext}" "out/Ohrin-$version-{final}"\n',
+                          release)
 
     def test_tag_must_match_version(self):
         text = self._workflow()

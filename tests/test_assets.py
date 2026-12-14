@@ -145,6 +145,19 @@ class AssetsTests(unittest.TestCase):
         self.assertEqual(assets.HEAD_URL, HEAD_URL)
         self.assertEqual(head["url"], assets.HEAD_URL)
 
+    def test_downloads_trust_the_system_certificate_bundle(self):
+        bundle = self.dir / "ca.pem"
+        bundle.write_bytes(b"x")
+        with mock.patch.object(assets, "SYSTEM_CA_FILES", (str(self.dir / "absent"), str(bundle))), \
+                mock.patch.object(assets.ssl, "create_default_context") as create, \
+                mock.patch.object(assets.urllib.request, "urlopen") as urlopen:
+            with mock.patch.object(assets.sys, "platform", "linux"):
+                assets.open_url("https://x/a", timeout=5)
+            create.return_value.load_verify_locations.assert_called_once_with(cafile=str(bundle))
+            urlopen.assert_called_once_with("https://x/a", timeout=5, context=create.return_value)
+            with mock.patch.object(assets.sys, "platform", "win32"):
+                self.assertIsNone(assets.system_ca_file())
+
     def test_real_table_is_fully_downloadable(self):
         for entry in assets.ASSETS:
             self.assertTrue(entry["url"] and entry["url"].startswith("https://"), entry["name"])
