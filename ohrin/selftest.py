@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import ffmpeg, paths, server
+from . import __version__, ffmpeg, paths, server
 
 EXPECTED_SETUP_KEYS = {"mode", "data_dir", "ffmpeg", "torch"}
 
@@ -158,7 +158,7 @@ def run(report_path=None):
             if web["status"] != "ok" or not web["detail"].get("webkit2"):
                 checks["webview"] = {"status": "fail", "detail": web["detail"]}
                 passed = False
-    report = {"ok": passed, "frozen": paths.is_frozen(), "platform": sys.platform, "checks": checks}
+    report = {"ok": passed, "version": __version__, "frozen": paths.is_frozen(), "platform": sys.platform, "checks": checks}
     line = json.dumps(report)
     if sys.stdout is not None:
         print(line, flush=True)

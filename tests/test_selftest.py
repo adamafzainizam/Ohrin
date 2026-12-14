@@ -99,6 +99,12 @@ class SelfTestTests(unittest.TestCase):
             code, _ = run_capturing(self)
         self.assertEqual(code, 0)
 
+    def test_selftest_report_names_the_version(self):
+        import ohrin
+        _, text = run_capturing(self)
+        report = json.loads(text.strip().splitlines()[-1])
+        self.assertEqual(report["version"], ohrin.__version__)
+
     def test_selftest_writes_report_file(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "sub" / "st.json"
