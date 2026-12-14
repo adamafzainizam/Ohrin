@@ -4,7 +4,7 @@ All notable changes to Ohrin are listed here. The format follows [Keep a Changel
 
 ## [Unreleased]
 
-## [0.1.1] - 2026-12-14
+## [0.1.1] - 2026-12-15
 
 ### Changed
 
